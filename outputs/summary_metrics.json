@@ -1,0 +1,127 @@
+{
+  "kpis": {
+    "date_range": "2024-01-01 to 2025-12-31",
+    "order_lines": 8979,
+    "unique_orders": 5401,
+    "unique_customers": 1596,
+    "states_covered": 22,
+    "cities_covered": 45,
+    "total_sales_inr": 77706001.22,
+    "total_profit_inr": 2389298.99,
+    "overall_profit_margin_pct": 3.07,
+    "sales_2024_inr": 37206108.49,
+    "sales_2025_inr": 40499892.73,
+    "overall_yoy_growth_pct": 8.85,
+    "national_aov_inr": 14387.34,
+    "national_sales_per_customer_inr": 48687.97,
+    "avg_discount_pct": 10.5,
+    "top_state_by_sales": "Maharashtra",
+    "top_state_sales_inr": 12857731.05,
+    "expand_recommendations": [
+      "Telangana",
+      "Kerala",
+      "Odisha"
+    ],
+    "avoid_recommendations": [
+      "Bihar",
+      "Jharkhand"
+    ]
+  },
+  "validation": {
+    "sales_rows": 8979,
+    "coord_rows": 45,
+    "null_count": 0,
+    "unmatched_cities": [],
+    "state_mismatches": 0,
+    "date_min": "2024-01-01",
+    "date_max": "2025-12-31"
+  },
+  "definitions": {
+    "presence": "Presence measures existing market footprint in a state: primary metric is Unique Customers (supported by Unique Orders and active Cities). States with fewer than 50 unique customers (below the national expansion threshold) are classified as Low Presence.",
+    "demand": "Demand measures purchasing intensity and momentum: Sales per Customer (INR), Average Order Value / AOV (INR), and YoY Sales Growth (2024 to 2025 %), paired with Profit Margin (%) as a unit-economics guardrail so discount-driven losses are excluded."
+  },
+  "expand_states": [
+    {
+      "state": "Telangana",
+      "region": "South",
+      "cities": 2,
+      "customers": 48,
+      "orders": 168,
+      "sales_inr": 3745137.87,
+      "profit_inr": 170781.73,
+      "profit_margin_pct": 4.560091935947875,
+      "sales_per_customer_inr": 78023.705625,
+      "aov_inr": 22292.487321428573,
+      "yoy_growth_pct": 41.999994093995966,
+      "avg_discount_pct": 6.666666666666667,
+      "expansion_score": 92.71735862434934
+    },
+    {
+      "state": "Kerala",
+      "region": "South",
+      "cities": 3,
+      "customers": 43,
+      "orders": 145,
+      "sales_inr": 2919596.72,
+      "profit_inr": 217436.85,
+      "profit_margin_pct": 7.447496036370392,
+      "sales_per_customer_inr": 67897.5981395349,
+      "aov_inr": 20135.14979310345,
+      "yoy_growth_pct": 38.00000211947081,
+      "avg_discount_pct": 6.200000000000001,
+      "expansion_score": 89.49344492100217
+    },
+    {
+      "state": "Odisha",
+      "region": "East",
+      "cities": 1,
+      "customers": 24,
+      "orders": 84,
+      "sales_inr": 1630947.15,
+      "profit_inr": 65875.4,
+      "profit_margin_pct": 4.039088575003794,
+      "sales_per_customer_inr": 67956.13124999999,
+      "aov_inr": 19416.0375,
+      "yoy_growth_pct": 35.999993459506214,
+      "avg_discount_pct": 7.638888888888889,
+      "expansion_score": 84.1370748675165
+    }
+  ],
+  "avoid_states": [
+    {
+      "state": "Bihar",
+      "region": "East",
+      "cities": 1,
+      "customers": 34,
+      "orders": 112,
+      "sales_inr": 1127568.35,
+      "profit_inr": -136873.29,
+      "profit_margin_pct": -12.138802051334627,
+      "sales_per_customer_inr": 33163.775,
+      "aov_inr": 10067.574553571429,
+      "yoy_growth_pct": -1.9999879539002448,
+      "avg_discount_pct": 33.75,
+      "loss_line_share_pct": 66.14583333333334
+    },
+    {
+      "state": "Jharkhand",
+      "region": "East",
+      "cities": 1,
+      "customers": 22,
+      "orders": 78,
+      "sales_inr": 807707.13,
+      "profit_inr": -62279.37,
+      "profit_margin_pct": -7.710637641641223,
+      "sales_per_customer_inr": 36713.96045454546,
+      "aov_inr": 10355.219615384616,
+      "yoy_growth_pct": -4.000002620751861,
+      "avg_discount_pct": 32.23880597014925,
+      "loss_line_share_pct": 58.95522388059702
+    }
+  ],
+  "limitations": [
+    "No external market-size or population denominator: The dataset only tracks internal orders across 45 cities in 22 states (leaving 14 Indian states/UTs unrepresented) and lacks state population, office-worker density, store counts, or marketing spend. Low customer counts may reflect either untapped market potential or a smaller addressable base.",
+    "Synthetic dataset patterns: State-level YoY growth rates fall on exact integer percentages (e.g., +42.0%, +38.0%, +36.0%, -4.0%), and zero customers span multiple cities or states, so results demonstrate analytical methodology rather than real-world consumer behavior.",
+    "Line-item granularity & missing cost drivers: `order_id` repeats across multi-item orders (8,979 lines across 5,401 orders), and there are no shipping cost, return/refund, or promotional campaign flags to separate organic demand from discount-driven purchasing."
+  ]
+}
